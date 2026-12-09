@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-11-23",
+ "updated": "2026-12-08",
  "shelves": [
   {
    "id": "tocar",
@@ -21,6 +21,11 @@ window.SHOP = {
    "id": "escuchar",
    "kanji": "聴",
    "label": "Para escuchar"
+  },
+  {
+   "id": "vestir",
+   "kanji": "着",
+   "label": "Para vestir"
   }
  ],
  "products": [
@@ -232,7 +237,7 @@ window.SHOP = {
    "name": "Behringer TD-3",
    "price": 1000,
    "condition": "Abierto Excelente.",
-   "sold": true,
+   "sold": false,
    "specs": [
     [
      "Tipo",
