@@ -224,8 +224,7 @@ def write_product_pages(products):
   <meta property="product:price:currency" content="MXN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, follow">
-  <meta http-equiv="refresh" content="0; url={e(target)}">
-  <link rel="canonical" href="{e((base if SITE_URL else '../../') + '#' + slug)}">
+  {f'<link rel="canonical" href="{e(page_url)}">' if page_url else ''}
   <script>location.replace({json.dumps(target)});</script>
 </head>
 <body style="background:#cdcac2;color:#151514;font:16px system-ui,sans-serif;padding:24px">
