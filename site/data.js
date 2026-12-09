@@ -802,6 +802,35 @@ window.SHOP = {
      "h": 1200
     }
    ]
+  },
+  {
+   "slug": "puma-suede-black-rid-n-dip",
+   "shelf": "vestir",
+   "brand": "Puma",
+   "model": "Suede Black Rid n Dip",
+   "name": "Puma Suede Black Rid n Dip",
+   "price": 500,
+   "condition": "Nuevo, caja aplastada.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "27.5 MX/cm , 9.5 US."
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/puma-suede-black-rid-n-dip/1.jpg",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/puma-suede-black-rid-n-dip/2.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
   }
  ]
 };
