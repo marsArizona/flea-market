@@ -1,4 +1,4 @@
 nombre: Behringer TD-3
 precio: 1000
-estado: 
-vendido: si
+estado: Abierto Excelente.
+vendido: no

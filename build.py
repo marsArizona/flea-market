@@ -28,19 +28,19 @@ SHELVES = [
 
 # carpeta -> repisa, marca, modelo corto, foto principal (prefijo), fotos a excluir (prefijos)
 CATALOG = {
-    "gretsch bass":       ("tocar",    "Gretsch",   "Junior Jet Bass II", "B3AE5A6C", ["AC5260D9"]),
-    "orange bass":        ("tocar",    "Orange",    "Crush Bass 100",     "F2266BED", []),
-    "boss pedalera":      ("tocar",    "Boss",      "ME-80",              "7ED557FA", []),
-    "akai mpc":           ("crear",    "Akai",      "MPC One",            "8DEB2628", []),
-    "beringer td 3":      ("crear",    "Behringer", "TD-3",               "DE6F70BE", []),
-    "tascam model 12":    ("grabar",   "Tascam",    "Model 12",           "E1903C04", []),
-    "tascam interfaz":    ("grabar",   "Tascam",    "US-2x2HR",           "FF48D32F", []),
-    "dyson headphones":   ("escuchar", "Dyson",     "Zone",               "747FD38A", []),
-    "meters headphone":   ("escuchar", "Meters",    "OV-1-B Connect",     "DBBE6705", []),
-    "creative gigablast": ("escuchar", "Creative",  "GigaWorks T40 II",   "065E28D5", []),
-    "Air Pods max":       ("escuchar", "Apple",     "AirPods Max",        "1F9F72EB", []),
-    "bang & olufsen":     ("escuchar", "Bang & Olufsen", "Beoplay H4",    "F526576B", []),
-    "Creative Labs iRoar Go": ("escuchar", "Creative", "iRoar Go",        "69044289", []),
+    "gretsch bass":           ("tocar",    "Gretsch",        "Junior Jet Bass II", "B3AE5A6C", ["AC5260D9"]),
+    "orange bass":            ("tocar",    "Orange",         "Crush Bass 100",     "F2266BED", []),
+    "boss pedalera":          ("tocar",    "Boss",           "ME-80",              "7ED557FA", []),
+    "akai mpc":               ("crear",    "Akai",           "MPC One",            "8DEB2628", []),
+    "beringer td 3":          ("crear",    "Behringer",      "TD-3",               "DE6F70BE", []),
+    "tascam model 12":        ("grabar",   "Tascam",         "Model 12",           "E1903C04", []),
+    "tascam interfaz":        ("grabar",   "Tascam",         "US-2x2HR",           "FF48D32F", []),
+    "dyson headphones":       ("escuchar", "Dyson",          "Zone",               "747FD38A", []),
+    "meters headphone":       ("escuchar", "Meters",         "OV-1-B Connect",     "DBBE6705", []),
+    "creative gigablast":     ("escuchar", "Creative",       "GigaWorks T40 II",   "065E28D5", []),
+    "Air Pods max":           ("escuchar", "Apple",          "AirPods Max",        "1F9F72EB", []),
+    "bang & olufsen":         ("escuchar", "Bang & Olufsen", "Beoplay H4",         "F526576B", []),
+    "Creative Labs iRoar Go": ("escuchar", "Creative",       "iRoar Go",           "69044289", []),
 }
 
 YES = {"si", "sí", "yes", "true", "1", "vendido", "x"}
