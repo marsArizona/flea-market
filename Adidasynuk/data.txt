@@ -1,0 +1,4 @@
+nombre: Adidas Adimatic Mid Ynuk Gris
+precio: 700
+estado: Como nuevo, se uso para probar y se guardo.
+vendido: no

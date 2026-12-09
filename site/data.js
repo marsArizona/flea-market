@@ -682,6 +682,30 @@ window.SHOP = {
      "h": 1200
     }
    ]
+  },
+  {
+   "slug": "adidas-adimatic-mid-ynuk-gris",
+   "shelf": "vestir",
+   "brand": "Adidas",
+   "model": "Adimatic Mid Ynuk Gris",
+   "name": "Adidas Adimatic Mid Ynuk Gris",
+   "price": 700,
+   "condition": "Como nuevo, se uso para probar y se guardo.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "6.5 MX, 8.5 US"
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/adidas-adimatic-mid-ynuk-gris/1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
   }
  ]
 };
