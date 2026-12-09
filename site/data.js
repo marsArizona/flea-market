@@ -781,7 +781,7 @@ window.SHOP = {
   },
   {
    "slug": "vans-vans-x-spitfire-skate-old-skool",
-   "shelf": "tocar",
+   "shelf": "vestir",
    "brand": "Vans",
    "model": "Vans x Spitfire Skate Old Skool",
    "name": "Vans Vans x Spitfire Skate Old Skool",
