@@ -1,4 +1,4 @@
 nombre: Boss ME-80
 precio: 3800
-estado: 
+estado: Abierto con detalles esteticos de uso (Rayon en parte de abajo)
 vendido: no

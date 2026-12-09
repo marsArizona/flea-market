@@ -31,7 +31,7 @@ SHELVES = [
 CATALOG = {
     "gretsch bass":           ("tocar",    "Gretsch",        "Junior Jet Bass II",     "B3AE5A6C", ["AC5260D9"]),
     "orange bass":            ("tocar",    "Orange",         "Crush Bass 100",         "F2266BED", []),
-    "boss pedalera":          ("tocar",    "Boss",           "ME-80",                  "7ED557FA", []),
+    "boss pedalera":          ("tocar",    "Boss",           "ME-80",                  "01824CB2-7711-4A11-8A58-5EBAF909C2A8_1_105_c", []),
     "akai mpc":               ("crear",    "Akai",           "MPC One",                "8DEB2628", []),
     "beringer td 3":          ("crear",    "Behringer",      "TD-3",                   "DE6F70BE", []),
     "tascam model 12":        ("grabar",   "Tascam",         "Model 12",               "E1903C04", []),

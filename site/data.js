@@ -164,13 +164,13 @@ window.SHOP = {
    "photos": [
     {
      "src": "img/boss-me-80/1.jpg",
-     "w": 1024,
-     "h": 768
+     "w": 768,
+     "h": 1024
     },
     {
      "src": "img/boss-me-80/2.jpg",
-     "w": 768,
-     "h": 1024
+     "w": 1024,
+     "h": 768
     },
     {
      "src": "img/boss-me-80/3.jpg",

@@ -9,6 +9,3 @@
 | Alimentación | 6 pilas AA o adaptador de corriente |
 
 Todos tus efectos en una pedalera con perillas reales, sin menús eternos. Looper, pedal de expresión y USB para grabar.
-
-
-Estado: Abierto con detalles esteticos de uso (Rayon en parte de abajo)
