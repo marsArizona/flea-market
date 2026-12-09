@@ -24,6 +24,7 @@ SHELVES = [
     {"id": "crear",    "kanji": "作", "label": "Para crear"},
     {"id": "grabar",   "kanji": "録", "label": "Para grabar"},
     {"id": "escuchar", "kanji": "聴", "label": "Para escuchar"},
+    {"id": "vestir",   "kanji": "着", "label": "Para vestir"},
 ]
 
 # carpeta -> repisa, marca, modelo corto, foto principal (prefijo), fotos a excluir (prefijos)
