@@ -1,0 +1,4 @@
+nombre: Puma Beavis & Butthead 2
+precio: 700
+estado: Como nuevo, se probó no fueron la talla.
+vendido: no

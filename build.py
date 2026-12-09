@@ -45,6 +45,7 @@ CATALOG = {
     "Tenis":                  ("vestir",   "Nike - Jordan",  "Jordan Stadium 90",      "IMG_0596", []),
     "Adidasynuk":             ("vestir",   "Adidas",         "Adimatic Mid Ynuk Gris", "IMG_0593", []),
     "Puma-beavis-uno":        ("vestir",   "Puma",           "Beavis & Butthead 1",    "IMG_0599", []),
+    "Pumabeavis2":            ("vestir",   "Puma",           "Beavis & Butthead 2",    "IMG_0599", []),
 }
 
 YES = {"si", "sí", "yes", "true", "1", "vendido", "x"}
