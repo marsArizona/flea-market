@@ -658,6 +658,30 @@ window.SHOP = {
      "h": 1024
     }
    ]
+  },
+  {
+   "slug": "nike-jordan-jordan-stadium-90",
+   "shelf": "vestir",
+   "brand": "Nike - Jordan",
+   "model": "Jordan Stadium 90",
+   "name": "Nike - Jordan Jordan Stadium 90",
+   "price": 500,
+   "condition": "Nuevo, caja con detalles.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "9 MX , 27 cm"
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/nike-jordan-jordan-stadium-90/1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
   }
  ]
 };
