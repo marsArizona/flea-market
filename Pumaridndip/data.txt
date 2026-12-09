@@ -1,0 +1,4 @@
+nombre: Puma Suede Black Rid n Dip
+precio: 500
+estado: Nuevo, caja aplastada.
+vendido: no
