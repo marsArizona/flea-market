@@ -730,6 +730,30 @@ window.SHOP = {
      "h": 1200
     }
    ]
+  },
+  {
+   "slug": "puma-beavis-butthead-2",
+   "shelf": "vestir",
+   "brand": "Puma",
+   "model": "Beavis & Butthead 2",
+   "name": "Puma Beavis & Butthead 2",
+   "price": 700,
+   "condition": "Como nuevo, se probó no fueron la talla.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "27cm, 9 US"
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/puma-beavis-butthead-2/1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
   }
  ]
 };
