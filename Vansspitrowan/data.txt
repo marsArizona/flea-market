@@ -1,0 +1,4 @@
+nombre: Vans Vans x Spitfire Rowan
+precio: 700
+estado: Nuevos, solo se probó la talla.
+vendido: no

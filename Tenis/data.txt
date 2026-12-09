@@ -1,4 +1,4 @@
 nombre: Nike - Jordan Jordan Stadium 90
-precio: 500
+precio: 700
 estado: Nuevo, caja con detalles.
 vendido: no

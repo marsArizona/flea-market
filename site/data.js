@@ -665,7 +665,7 @@ window.SHOP = {
    "brand": "Nike - Jordan",
    "model": "Jordan Stadium 90",
    "name": "Nike - Jordan Jordan Stadium 90",
-   "price": 500,
+   "price": 700,
    "condition": "Nuevo, caja con detalles.",
    "sold": false,
    "specs": [
@@ -750,6 +750,30 @@ window.SHOP = {
    "photos": [
     {
      "src": "img/puma-beavis-butthead-2/1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "slug": "vans-vans-x-spitfire-rowan",
+   "shelf": "vestir",
+   "brand": "Vans",
+   "model": "Vans x Spitfire Rowan",
+   "name": "Vans Vans x Spitfire Rowan",
+   "price": 700,
+   "condition": "Nuevos, solo se probó la talla.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "27 MX/cm, 9 US"
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/vans-vans-x-spitfire-rowan/1.jpg",
      "w": 1600,
      "h": 1200
     }
