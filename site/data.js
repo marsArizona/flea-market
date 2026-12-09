@@ -778,6 +778,30 @@ window.SHOP = {
      "h": 1200
     }
    ]
+  },
+  {
+   "slug": "vans-vans-x-spitfire-skate-old-skool",
+   "shelf": "tocar",
+   "brand": "Vans",
+   "model": "Vans x Spitfire Skate Old Skool",
+   "name": "Vans Vans x Spitfire Skate Old Skool",
+   "price": 700,
+   "condition": "Nuevo, abierto.",
+   "sold": false,
+   "specs": [
+    [
+     "Talla",
+     "27 MX/cm , 9 US."
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/vans-vans-x-spitfire-skate-old-skool/1.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
   }
  ]
 };

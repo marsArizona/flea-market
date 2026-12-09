@@ -1,0 +1,4 @@
+nombre: Vans Vans x Spitfire Skate Old Skool
+precio: 700
+estado: Nuevo, abierto.
+vendido: no
