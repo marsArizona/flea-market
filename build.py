@@ -42,6 +42,7 @@ CATALOG = {
     "Air Pods max":           ("escuchar", "Apple",          "AirPods Max",        "1F9F72EB", []),
     "bang & olufsen":         ("escuchar", "Bang & Olufsen", "Beoplay H4",         "F526576B", []),
     "Creative Labs iRoar Go": ("escuchar", "Creative",       "iRoar Go",           "69044289", []),
+    "Tenis":                  ("vestir",   "Nike - Jordan",  "Jordan Stadium 90",  "IMG_0596", []),
 }
 
 YES = {"si", "sí", "yes", "true", "1", "vendido", "x"}
