@@ -1,4 +1,4 @@
-/* Bastians Flea Market — dagashi-ya shelves in a grey / orange / black / white palette */
+/* Da Flea Store — dagashi-ya shelves in a grey / orange / black / white palette */
 
 @font-face {
   font-family: "Dela Gothic One";
@@ -68,6 +68,10 @@
   --orange: #ff5a1f;
   --orange-deep: #c43d0b; /* orange that has to read as text */
   --error: #a8240a;
+  --moss: #2a4343;        /* noren cloth */
+  --moss-deep: #1d3131;   /* noren sleeve */
+  --leaf: #4e6851;
+  --sage: #c0c29d;
 
   --display: "Dela Gothic One", "Zen Kaku Gothic New", system-ui, sans-serif;
   --marker: "Yusei Magic", "Zen Kaku Gothic New", system-ui, sans-serif;
@@ -121,12 +125,20 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* ───────────── Noren ───────────── */
 
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
 .noren {
   position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1280px) auto;
+  justify-content: center;
+  column-gap: clamp(8px, 1.4vw, 22px);
   padding-inline: var(--gutter);
 }
 
 .noren-rod {
+  grid-column: 1 / -1;
   height: 12px;
   margin-inline: calc(var(--gutter) * -1);
   background: #8e8a82;
@@ -136,10 +148,26 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .noren-cloth {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1.15fr;
+  grid-template-columns: 0.75fr 1fr 1.2fr;
   gap: 7px;
-  max-width: 1280px;
-  margin-inline: auto;
+  min-width: 0;
+}
+
+/* cortina de darumas: tiras de linternas colgando de la misma vara */
+.noren-darumas {
+  display: block;
+  width: clamp(56px, 7.4vw, 120px);
+  height: auto;
+  margin-top: -2px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.28));
+}
+
+.daruma-strand { transform-box: fill-box; transform-origin: 50% 0; }
+
+@media (max-width: 640px) {
+  .noren { grid-template-columns: minmax(0, 1fr); }
+  .noren-darumas { display: none; }
 }
 
 .noren-panel {
@@ -151,7 +179,7 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 0.35em;
   min-height: clamp(116px, 17vh, 176px);
   padding: 22px 10px clamp(18px, 2.6vh, 28px);
-  background-color: var(--ink);
+  background-color: var(--moss);
   color: var(--paper);
   transform-origin: 50% 0;
   box-shadow: 0 14px 22px -14px rgb(0 0 0 / 0.55);
@@ -163,7 +191,7 @@ button, input, textarea { font: inherit; color: inherit; }
   position: absolute;
   inset: 0 0 auto;
   height: 14px;
-  background: #000;
+  background: var(--moss-deep);
   border-bottom: 1px dashed rgb(246 245 242 / 0.28);
 }
 
@@ -197,13 +225,21 @@ button, input, textarea { font: inherit; color: inherit; }
   font-family: var(--display);
   font-size: clamp(13px, 1.4vw, 18px);
   letter-spacing: 0.2em;
-  color: var(--orange);
+  color: #ff9466;    /* orange lifted to read on the moss cloth (4.9:1) */
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .noren-panel { animation: sway 2.4s var(--ease-out) both; }
   .noren-panel:nth-child(2) { animation-delay: 0.12s; }
   .noren-panel:nth-child(3) { animation-delay: 0.24s; }
+  .daruma-strand { animation: dangle 5.5s ease-in-out infinite alternate; }
+  .daruma-strand + .daruma-strand { animation-duration: 6.8s; animation-delay: -2s; }
+  .noren-darumas--r .daruma-strand { animation-delay: -3.4s; }
+}
+
+@keyframes dangle {
+  from { transform: rotate(-1.6deg); }
+  to   { transform: rotate(1.6deg); }
 }
 
 @keyframes sway {
@@ -217,9 +253,32 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ───────────── Placard ───────────── */
 
 .placard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
   max-width: 1280px;
   margin: clamp(16px, 2.6vh, 28px) auto clamp(14px, 2.4vh, 24px);
   padding-inline: var(--gutter);
+}
+
+.bonsai {
+  display: block;
+  width: clamp(92px, 12vw, 168px);
+  height: auto;
+  margin-bottom: -6px;
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.22));
+}
+
+.bonsai-tree { transform-box: view-box; transform-origin: 70px 104px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bonsai-tree { animation: breeze 7s ease-in-out infinite alternate; }
+}
+
+@keyframes breeze {
+  from { transform: rotate(-0.8deg); }
+  to   { transform: rotate(0.8deg); }
 }
 
 .placard-lead {
@@ -228,6 +287,14 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: clamp(19px, 2.2vw, 28px);
   line-height: 1.3;
   text-wrap: balance;
+}
+
+.placard-what {
+  margin: 0.5em 0 0;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .placard-how {
@@ -373,6 +440,20 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .item-btn[aria-expanded="true"] .item-photo { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* maceta decorativa sobre la repisa */
+.plant {
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  justify-self: center;
+  width: clamp(84px, 7vw, 104px);
+  margin-bottom: -4px;
+  pointer-events: none;
+}
+
+.plant svg { display: block; width: 100%; height: auto; }
 
 /* price strip hanging from the rail */
 .item-tag {

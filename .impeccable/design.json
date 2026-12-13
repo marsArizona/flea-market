@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T00:54:47.015806+00:00",
-  "title": "Design System: Bastians Flea Market",
+  "generatedAt": "2026-12-13T06:13:41.084553+00:00",
+  "title": "Design System: Da Flea Store",
   "extensions": {
     "colorMeta": {
       "aluminium-ground": {
@@ -153,6 +153,141 @@
           "#e1b2a9",
           "#f2deda"
         ]
+      },
+      "noren-moss": {
+        "role": "secondary",
+        "displayName": "Noren Moss",
+        "canonical": "#2a4343",
+        "tonalRamp": [
+          "#161d1d",
+          "#273535",
+          "#3b5454",
+          "#517b7b",
+          "#70a3a3",
+          "#9ebcbc",
+          "#cad8d8",
+          "#eef2f2"
+        ]
+      },
+      "noren-sleeve": {
+        "role": "secondary",
+        "displayName": "Noren Sleeve",
+        "canonical": "#1d3131",
+        "tonalRamp": [
+          "#161d1d",
+          "#263636",
+          "#3a5555",
+          "#4f7d7d",
+          "#6da6a6",
+          "#9dbebe",
+          "#c9d9d9",
+          "#eef2f2"
+        ]
+      },
+      "noren-orange": {
+        "role": "secondary",
+        "displayName": "Noren Orange",
+        "canonical": "#ff9466",
+        "tonalRamp": [
+          "#28140b",
+          "#4c2210",
+          "#7e3211",
+          "#c1420b",
+          "#fa5d1a",
+          "#ef936c",
+          "#efc5b3",
+          "#f8ede8"
+        ]
+      },
+      "leaf-green": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "#4e6851",
+        "tonalRamp": [
+          "#171c18",
+          "#2a322b",
+          "#404f41",
+          "#59735c",
+          "#7a9a7d",
+          "#a4b7a6",
+          "#cdd5ce",
+          "#eff1ef"
+        ]
+      },
+      "lantern-teal": {
+        "role": "tertiary",
+        "displayName": "Lantern Teal",
+        "canonical": "#416b66",
+        "tonalRamp": [
+          "#161d1c",
+          "#273533",
+          "#3a5551",
+          "#507c77",
+          "#6ea59f",
+          "#9dbdba",
+          "#cad8d7",
+          "#eef2f1"
+        ]
+      },
+      "sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#c0c29d",
+        "tonalRamp": [
+          "#1c1d16",
+          "#343527",
+          "#53543b",
+          "#797b51",
+          "#a1a470",
+          "#bbbd9e",
+          "#d7d8ca",
+          "#f1f2ee"
+        ]
+      },
+      "terracotta": {
+        "role": "tertiary",
+        "displayName": "Terracotta",
+        "canonical": "#d35e36",
+        "tonalRamp": [
+          "#231510",
+          "#41251b",
+          "#6a3625",
+          "#a0492c",
+          "#d26642",
+          "#d79983",
+          "#e4c8be",
+          "#f5edeb"
+        ]
+      },
+      "wheat": {
+        "role": "tertiary",
+        "displayName": "Wheat",
+        "canonical": "#f1d49a",
+        "tonalRamp": [
+          "#241d0f",
+          "#443517",
+          "#70551e",
+          "#ab7d21",
+          "#dfa635",
+          "#dfbe7c",
+          "#e8d9bb",
+          "#f6f2ea"
+        ]
+      },
+      "bark": {
+        "role": "tertiary",
+        "displayName": "Bark",
+        "canonical": "#4a3a2e",
+        "tonalRamp": [
+          "#1d1916",
+          "#352d27",
+          "#54463b",
+          "#7b6351",
+          "#a48670",
+          "#bdab9e",
+          "#d8d0ca",
+          "#f2efee"
+        ]
       }
     },
     "typographyMeta": {
@@ -211,6 +346,16 @@
         "name": "focus-ring",
         "value": "outline: 3px solid #151514; outline-offset: 3px",
         "purpose": "Global focus-visible; fields use 0 0 0 3px #ff5a1f instead."
+      },
+      {
+        "name": "hanging-lantern",
+        "value": "drop-shadow(0 8px 10px rgb(0 0 0 / 0.28))",
+        "purpose": "CSS filter on the daruma lantern strands; follows the lantern silhouettes."
+      },
+      {
+        "name": "potted-tree",
+        "value": "drop-shadow(0 10px 10px rgb(0 0 0 / 0.22))",
+        "purpose": "CSS filter on the placard bonsai."
       }
     ],
     "motion": [
@@ -238,9 +383,23 @@
         "name": "item-lift",
         "value": "translateY(-6px), 0.5s",
         "purpose": "Photo lift on hover/open."
+      },
+      {
+        "name": "lantern-dangle",
+        "value": "rotate ±1.6deg, ease-in-out alternate, 5.5s and 6.8s per strand, offset",
+        "purpose": "Idle ambient motion of the daruma lantern strands; off under reduced motion."
+      },
+      {
+        "name": "bonsai-breeze",
+        "value": "rotate ±0.8deg from trunk base, ease-in-out alternate, 7s",
+        "purpose": "Idle ambient motion of the bonsai canopy; off under reduced motion."
       }
     ],
     "breakpoints": [
+      {
+        "name": "no-lanterns",
+        "value": "max-width: 640px"
+      },
       {
         "name": "compact",
         "value": "max-width: 760px"
@@ -311,22 +470,40 @@
     {
       "name": "Noren Header",
       "kind": "nav",
+      "refersTo": "noren-panel",
+      "description": "Moss-green cloth panels on a grey rod carrying the shop name; sways once on load.",
+      "html": "<div class=\"ds-noren\"><div class=\"ds-rod\"></div><div class=\"ds-cloth\"><div class=\"ds-panel\">Da</div><div class=\"ds-panel\"><span class=\"ds-mon\">市</span>Flea</div><div class=\"ds-panel\"><span class=\"ds-jp\">蚤の市</span>Store</div></div></div>",
+      "css": ".ds-rod{height:12px;background:#8e8a82;border-bottom:3px solid #151514;box-shadow:inset 0 3px 0 #a9a59d} .ds-cloth{display:grid;grid-template-columns:.75fr 1fr 1.2fr;gap:7px} .ds-panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35em;min-height:116px;padding:22px 10px 18px;background:#2a4343;color:#f6f5f2;font-family:'Dela Gothic One',sans-serif;font-size:28px;line-height:1;text-transform:uppercase;transform-origin:50% 0;box-shadow:0 14px 22px -14px rgb(0 0 0/.55)} .ds-panel::before{content:'';position:absolute;inset:0 0 auto;height:14px;background:#1d3131;border-bottom:1px dashed rgb(246 245 242/.28)} .ds-mon{display:grid;place-items:center;width:1.65em;aspect-ratio:1;border-radius:50%;background:#ff5a1f;color:#151514} .ds-jp{position:absolute;top:24px;right:10px;writing-mode:vertical-rl;font-size:14px;letter-spacing:.2em;color:#ff9466}"
+    },
+    {
+      "name": "Daruma Lantern",
+      "kind": "custom",
       "refersTo": null,
-      "description": "Black cloth panels on a grey rod carrying the shop name; sways once on load.",
-      "html": "<div class=\"ds-noren\"><div class=\"ds-rod\"></div><div class=\"ds-cloth\"><div class=\"ds-panel\">Bastians</div><div class=\"ds-panel\"><span class=\"ds-mon\">市</span>Flea</div><div class=\"ds-panel\">Market</div></div></div>",
-      "css": ".ds-rod{height:12px;background:#8e8a82;border-bottom:3px solid #151514;box-shadow:inset 0 3px 0 #a9a59d} .ds-cloth{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:7px} .ds-panel{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35em;min-height:116px;padding:22px 10px 18px;background:#151514;color:#f6f5f2;font-family:'Dela Gothic One',sans-serif;font-size:28px;line-height:1;text-transform:uppercase;transform-origin:50% 0;box-shadow:0 14px 22px -14px rgb(0 0 0/.55)} .ds-mon{display:grid;place-items:center;width:1.65em;aspect-ratio:1;border-radius:50%;background:#ff5a1f;color:#151514}"
+      "description": "Paper chōchin painted as a daruma (one eye filled, one blank); strands of these hang at both ends of the noren rod.",
+      "html": "<div class=\"ds-strand\"><svg class=\"ds-lantern\" viewBox=\"0 0 40 62\" aria-hidden=\"true\"><rect x=\"13\" y=\"0\" width=\"14\" height=\"7\" rx=\"1.5\" fill=\"#151514\"/><rect x=\"3\" y=\"5\" width=\"34\" height=\"50\" rx=\"16\" fill=\"#d35e36\"/><path d=\"M5 12h30M3 19h34M3 26h34M3 33h34M3 40h34M5 47h30\" stroke=\"#000\" stroke-opacity=\".16\"/><ellipse cx=\"20\" cy=\"27\" rx=\"11.5\" ry=\"10.5\" fill=\"#f6f5f2\"/><path d=\"M10.5 22.4c2-2.6 5-2.8 7-1.2M29.5 22.4c-2-2.6-5-2.8-7-1.2\" fill=\"none\" stroke=\"#151514\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"26.6\" r=\"3.4\" fill=\"#fff\" stroke=\"#151514\" stroke-width=\"1.3\"/><circle cx=\"15\" cy=\"26.6\" r=\"2\" fill=\"#151514\"/><circle cx=\"25\" cy=\"26.6\" r=\"3.4\" fill=\"#fff\" stroke=\"#151514\" stroke-width=\"1.3\"/><path d=\"M14.5 33.2c2.2-1.7 3.8-1.7 5.5 0 1.7-1.7 3.3-1.7 5.5 0\" fill=\"none\" stroke=\"#151514\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M9 42.5h22\" stroke=\"#f1d49a\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"13\" y=\"54\" width=\"14\" height=\"7\" rx=\"1.5\" fill=\"#151514\"/></svg><svg class=\"ds-lantern\" viewBox=\"0 0 40 62\" aria-hidden=\"true\"><rect x=\"13\" y=\"0\" width=\"14\" height=\"7\" rx=\"1.5\" fill=\"#151514\"/><rect x=\"3\" y=\"5\" width=\"34\" height=\"50\" rx=\"16\" fill=\"#416b66\"/><path d=\"M5 12h30M3 19h34M3 26h34M3 33h34M3 40h34M5 47h30\" stroke=\"#000\" stroke-opacity=\".16\"/><ellipse cx=\"20\" cy=\"27\" rx=\"11.5\" ry=\"10.5\" fill=\"#f6f5f2\"/><path d=\"M10.5 22.4c2-2.6 5-2.8 7-1.2M29.5 22.4c-2-2.6-5-2.8-7-1.2\" fill=\"none\" stroke=\"#151514\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"26.6\" r=\"3.4\" fill=\"#fff\" stroke=\"#151514\" stroke-width=\"1.3\"/><circle cx=\"15\" cy=\"26.6\" r=\"2\" fill=\"#151514\"/><circle cx=\"25\" cy=\"26.6\" r=\"3.4\" fill=\"#fff\" stroke=\"#151514\" stroke-width=\"1.3\"/><path d=\"M14.5 33.2c2.2-1.7 3.8-1.7 5.5 0 1.7-1.7 3.3-1.7 5.5 0\" fill=\"none\" stroke=\"#151514\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M9 42.5h22\" stroke=\"#f1d49a\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"13\" y=\"54\" width=\"14\" height=\"7\" rx=\"1.5\" fill=\"#151514\"/></svg></div>",
+      "css": ".ds-strand{display:inline-flex;flex-direction:column;align-items:center;gap:14px;padding-top:8px;background:linear-gradient(#151514,#151514) 50% 0/1.5px 100% no-repeat;filter:drop-shadow(0 8px 10px rgb(0 0 0/.28));transform-origin:50% 0} .ds-lantern{display:block;width:56px;height:auto} @media (prefers-reduced-motion:no-preference){.ds-strand{animation:ds-dangle 5.5s ease-in-out infinite alternate}} @keyframes ds-dangle{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}"
+    },
+    {
+      "name": "Shelf Plant",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Illustrated potted plant standing on the orange-edged board beside the goods; decorative only.",
+      "html": "<div class=\"ds-shelf\"><svg class=\"ds-plant\" viewBox=\"0 0 64 96\" aria-hidden=\"true\"><path d=\"M31 64C26 42 25 22 29 3c5 18 7 40 5 61Z\" fill=\"#4e6851\" stroke=\"#c0c29d\" stroke-width=\"1.2\"/><path d=\"M27 64C18 48 14 32 15 14c7 15 12 32 15 50Z\" fill=\"#416b66\" stroke=\"#c0c29d\" stroke-width=\"1.2\"/><path d=\"M36 64c6-16 12-30 21-43-2 17-8 31-15 43Z\" fill=\"#416b66\" stroke=\"#c0c29d\" stroke-width=\"1.2\"/><path d=\"M17 66h30l-3 30H20Z\" fill=\"#151514\"/><rect x=\"14\" y=\"62\" width=\"36\" height=\"6\" rx=\"1\" fill=\"#2b2a27\"/><path d=\"M19 76h26\" stroke=\"#ff5a1f\" stroke-width=\"2.5\"/></svg><div class=\"ds-board\"></div></div>",
+      "css": ".ds-shelf{width:200px;padding:20px 0 0;background:#bebab1;display:grid;justify-items:center} .ds-plant{display:block;width:92px;height:auto;margin-bottom:-4px;position:relative;z-index:1} .ds-board{width:100%;height:24px;background:#ff5a1f;border-top:6px solid #e1ded7;box-shadow:0 10px 16px -8px rgb(0 0 0/.45)}"
     }
   ],
   "narrative": {
     "northStar": "The Provincial Dagashi-ya",
-    "overview": "The page is a small Japanese curiosity shop seen straight on. A black noren hangs over the door; behind it stands a black-framed cabinet of shelves, each bay a recessed grey back panel with an orange-edged board running across it. Every item is a real, uncropped photo standing on that board, and a white paper price strip, pinned through the top and lettered in orange marker, hangs off the board edge at a slight tilt. Nothing is a card; everything is furniture.\n\nThe palette is borrowed from Teenage Engineering hardware (warm aluminium grey, signal orange, black, white) and applied as shop materials: aluminium for the ground, black lacquer for uprights, signs and noren, orange for the board edges and stamps, paper for strips and the drawer body. Density is shop-like: items sit at their own aspect ratio and width, not in equal cells. Detail lives in a drawer that slides out from under the shelf, not on a separate page.\n\nMotion is physical and sparse: the noren sways once on load, price strips swing on hover, the drawer pulls out with a long exponential ease-out.",
+    "overview": "The page is a small Japanese curiosity shop seen straight on. A moss-green noren hangs over the door, flanked by strands of paper daruma lanterns hanging from the same rod, and a bonsai stands on a little black stand just inside; behind it stands a black-framed cabinet of shelves, each bay a recessed grey back panel with an orange-edged board running across it. Every item is a real, uncropped photo standing on that board, and a white paper price strip, pinned through the top and lettered in orange marker, hangs off the board edge at a slight tilt. Nothing is a card; everything is furniture.\n\nThe palette is borrowed from Teenage Engineering hardware (warm aluminium grey, signal orange, black, white) and applied as shop materials: aluminium for the ground, black lacquer for uprights and signs, orange for the board edges and stamps, paper for strips and the drawer body. A second, living layer comes from the reference shop interiors: moss-green dyed cloth for the noren, terracotta and teal paper for the lanterns, and potted plants (greens, terracotta, wheat, bark) that stand on the wide shelves among the goods. Density is shop-like: items sit at their own aspect ratio and width, not in equal cells. Detail lives in a drawer that slides out from under the shelf, not on a separate page.\n\nMotion is physical and sparse: the noren sways once on load, price strips swing on hover, the drawer pulls out with a long exponential ease-out. The only idle motion is ambient air: the lantern strands dangle and the bonsai canopy breathes by a degree or two.",
     "keyCharacteristics": [
       "Black cabinet frame (12px uprights) around grey bays with an orange shelf board.",
       "Hanging paper price strips, pinned, tilted per item, prices in Yusei Magic marker.",
       "Vertical single-kanji shelf-end signs in Dela Gothic One with a Spanish label.",
       "Orange hanko 売約済 stamped over sold items.",
       "Detail drawer opens inline under the shelf; no modal, no separate product page.",
-      "Real photos at native aspect ratio; never cropped into uniform tiles on the shelf."
+      "Real photos at native aspect ratio; never cropped into uniform tiles on the shelf.",
+      "Moss-green noren with a daruma-lantern curtain at both ends of the rod, and a bonsai under the sign.",
+      "Potted plants stand on the wide shelves as shop furnishing, never in place of goods."
     ],
     "rules": [
       {
@@ -336,7 +513,12 @@
       },
       {
         "name": "The Two Oranges Rule",
-        "body": "Signal orange fills and strokes; marker orange is the only orange used for text on paper or grey. Orange text on black may use signal orange (noren kanji, shelf labels).",
+        "body": "Signal orange fills and strokes; marker orange is the only orange used for text on paper or grey. Orange text on black may use signal orange (shelf labels). Orange text on the moss noren uses noren orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Stays At The Door Rule",
+        "body": "Moss green is the entrance and the plants: noren, lanterns, foliage. Cabinet structure (uprights, shelf signs, counter) stays black; a green shelf sign would drop its orange label to 3.4:1.",
         "section": "colors"
       },
       {
@@ -361,7 +543,9 @@
       "Do hang prices on paper strips in Yusei Magic, marker orange, with tabular numerals.",
       "Do mark sold goods with the orange 売約済 hanko and a struck-through price, and hide purchase actions.",
       "Do keep WhatsApp as the first, orange action wherever an item can be contacted about.",
-      "Do use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) for physical motion, and drop sway and swing under reduced motion."
+      "Do use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) for physical motion, and drop sway and swing under reduced motion.",
+      "Do keep idle ambient motion (lanterns, bonsai) to a degree or two on slow ease-in-out loops, and stop it under reduced motion.",
+      "Do dress the shop with plants and lanterns as furnishing around the goods: decorative, aria-hidden, and removed before they crowd an item or force a scroll."
     ],
     "donts": [
       "Don't put items in equal rounded cards or a uniform crop grid.",
@@ -369,7 +553,9 @@
       "Don't use Yusei Magic for anything but prices.",
       "Don't round structural surfaces; radius belongs to controls only.",
       "Don't add Teenage Engineering logos or branding; the palette is inspiration only.",
-      "Don't make shelves scroll sideways on phones; stack boards of two items each."
+      "Don't make shelves scroll sideways on phones; stack boards of two items each.",
+      "Don't spread moss green into the cabinet structure; uprights, signs and the counter stay black.",
+      "Don't set small text in signal orange on the moss noren; use noren orange."
     ]
   }
 }

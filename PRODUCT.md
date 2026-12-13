@@ -13,7 +13,7 @@ Static HTML/CSS/JS (user choice). No framework. Product data is generated from e
 Buyers in Mexico (prices in MXN pesos) looking for used music/audio gear: producers, bassists, guitarists, home-studio people. Mostly arriving from a shared link on their phone, browsing a short catalog and deciding whether to message the seller.
 
 ## Product Purpose
-Bastians Flea Market is a personal one-person sale (bazar) of the owner's own used gear. Success = a visitor sees every item immediately, understands what it is, its price and condition, and contacts the seller.
+Da Flea Store is a personal one-person sale (bazar) of the owner's own used gear. Success = a visitor sees every item immediately, understands what it is, its price and condition, and contacts the seller.
 
 ## Positioning
 A real person's shelf of gear, not a store: every item is the actual unit pictured in the owner's own space, with an honest condition note.
@@ -31,7 +31,7 @@ A real person's shelf of gear, not a store: every item is the actual unit pictur
 - Undecided: hosting provider; Web3Forms access key.
 
 ## Brand Commitments
-- Name: "Bastians Flea Market".
+- Name: "Da Flea Store".
 - User-pinned aesthetic: a rural Japanese dagashi-ya / curiosity shop (shelves, hand-written price tags) combined with a Teenage Engineering–style palette (warm grey, orange, white, black). Palette inspiration only; no TE logos or branding.
 - Language: Spanish (Mexico).
 

@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # URL pública del sitio, con / al final (ej. "https://bastians.netlify.app/").
 # WhatsApp necesita la URL completa para mostrar la imagen al compartir.
-SITE_URL = "https://bastianfleamarket.netlify.app/"
+SITE_URL = "https://dafleamarket.netlify.app/"
 SITE = os.path.join(ROOT, "site")
 
 # Repisas en orden de aparición.
@@ -208,11 +208,11 @@ def write_product_pages(products):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(title)} — Bastians Flea Market</title>
+  <title>{e(title)} — Da Flea Store</title>
   <meta name="description" content="{e(desc)}">
   <meta property="og:type" content="product">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:site_name" content="Bastians Flea Market">
+  <meta property="og:site_name" content="Da Flea Store">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{e(page_url)}">
@@ -228,7 +228,7 @@ def write_product_pages(products):
   <script>location.replace({json.dumps(target)});</script>
 </head>
 <body style="background:#cdcac2;color:#151514;font:16px system-ui,sans-serif;padding:24px">
-  <p><a href="{e(target)}" style="color:inherit">Ver {e(p['name'])} en Bastians Flea Market</a></p>
+  <p><a href="{e(target)}" style="color:inherit">Ver {e(p['name'])} en Da Flea Store</a></p>
 </body>
 </html>
 """

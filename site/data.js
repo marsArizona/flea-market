@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-08",
+ "updated": "2026-12-13",
  "shelves": [
   {
    "id": "tocar",
@@ -619,7 +619,7 @@ window.SHOP = {
    "shelf": "escuchar",
    "brand": "Creative",
    "model": "iRoar Go",
-   "name": "Creative Labs iRoar Go",
+   "name": "Bocina Creative Labs iRoar Go",
    "price": 1500,
    "condition": "Abierto, usos contados",
    "sold": false,

@@ -7,6 +7,23 @@
   const tplDrawer = document.getElementById("tpl-drawer");
   const money = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
   const tilts = [-2.2, 1.4, -0.8, 2, -1.6, 0.9, -2.6, 1.8];
+  const plants = ["plant-pothos", "plant-snake", "plant-topiary"];
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  // decorative pot that stands on the shelf board next to the items
+  const plantNode = (kind) => {
+    const li = el("li", "plant");
+    li.setAttribute("aria-hidden", "true");
+    li.setAttribute("role", "presentation");
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 64 96");
+    svg.setAttribute("focusable", "false");
+    const use = document.createElementNS(SVG_NS, "use");
+    use.setAttribute("href", "#" + kind);
+    svg.append(use);
+    li.append(svg);
+    return li;
+  };
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -22,10 +39,10 @@
 
   const waMessage = (p) =>
     p
-      ? `Hola, vi en ${cfg.name || "Bastians Flea Market"} el ${p.name}` +
+      ? `Hola, vi en ${cfg.name || "Da Flea Store"} el ${p.name}` +
         (p.price != null ? ` ($${money.format(p.price)} MXN)` : "") +
         ". ¿Sigue disponible?"
-      : `Hola, vi ${cfg.name || "Bastians Flea Market"} y tengo una pregunta.`;
+      : `Hola, vi ${cfg.name || "Da Flea Store"} y tengo una pregunta.`;
 
   const prettyPhone = (n) => {
     const d = String(n || "").replace(/^52/, "");
@@ -98,6 +115,8 @@
     cabinet.querySelectorAll(".shelf").forEach((n) => n.remove());
     buttons = new Map();
     let n = 0;
+    let shelfNo = 0;
+    const potted = []; // [row, columns without the pot]
 
     shop.shelves.forEach((s) => {
       const items = byShelf.get(s.id);
@@ -117,6 +136,12 @@
       const bay = el("div", "bay");
       // phones: two per board; desktop: at most four per board, split evenly (6 → 3 + 3)
       const perBoard = compact ? 2 : Math.ceil(items.length / Math.ceil(items.length / 4));
+      // wide shelves only: the half-width bays have no room to spare
+      const withPlant = !compact && items.length > 2;
+      const plantKind = plants[shelfNo % plants.length];
+      const plantFirst = shelfNo % 2 === 1;
+      if (withPlant) shelfNo++;
+      let potPlaced = false;
       chunk(items, perBoard).forEach((group) => {
         const row = el("ul", "row");
         row.setAttribute("role", "list");
@@ -130,6 +155,24 @@
           n++;
         });
         if (compact && group.length === 1) cols.push("minmax(0, 1fr)", spacer);
+        // one pot per wide shelf, on its first board with room (≤3 items), alternating sides
+        if (withPlant && !potPlaced && group.length <= 3) {
+          potPlaced = true;
+          potted.push([row, cols.join(" ")]);
+          const pot = plantNode(plantKind);
+          if (plantFirst) {
+            cols.unshift("minmax(104px, 128px)");
+            pot.style.gridColumn = "1";
+            row.querySelectorAll(":scope > .item").forEach((li) => {
+              li.style.gridColumn = String(Number(li.style.gridColumn) + 1);
+            });
+            row.prepend(pot);
+          } else {
+            cols.push("minmax(104px, 128px)");
+            pot.style.gridColumn = String(cols.length);
+            row.append(pot);
+          }
+        }
         row.style.gridTemplateColumns = cols.join(" ");
 
         const rail = el("li", "rail");
@@ -147,6 +190,20 @@
 
       shelf.append(sign, bay);
       cabinet.append(shelf);
+    });
+
+    // a pot never pushes a board into sideways scroll: if it does, take it back off
+    potted.forEach(([row, cols]) => {
+      const scroll = row.parentElement;
+      if (scroll.scrollWidth <= scroll.clientWidth + 1) return;
+      const pot = row.querySelector(":scope > .plant");
+      if (pot.style.gridColumn === "1") {
+        row.querySelectorAll(":scope > .item").forEach((li) => {
+          li.style.gridColumn = String(Number(li.style.gridColumn) - 1);
+        });
+      }
+      pot.remove();
+      row.style.gridTemplateColumns = cols;
     });
   }
 
@@ -317,7 +374,7 @@
     const p = shop.products.find((x) => x.slug === current);
     if (!p) return;
     const url = new URL(`p/${p.slug}/`, location.href.split("#")[0]).href;
-    const text = `${p.brand} ${p.model} — ${priceText(p.price)} MXN en ${cfg.name || "Bastians Flea Market"}`;
+    const text = `${p.brand} ${p.model} — ${priceText(p.price)} MXN en ${cfg.name || "Da Flea Store"}`;
     shareStatus.textContent = "";
     if (navigator.share) {
       try { await navigator.share({ title: text, text, url }); } catch (_) {}

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tools/og-tienda.html"
+        ],
+        "createdAt": "2026-12-13T06:45:03.694Z",
+        "reason": "Claude triage: flagged wrapper .og-items holds only product photos, no text; capture template for og.jpg"
+      }
+    ]
+  }
+}
