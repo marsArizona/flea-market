@@ -172,7 +172,7 @@ Warm aluminium neutrals carry the shop body; black and paper carry signage; one 
 
 **The Two Oranges Rule.** Signal orange fills and strokes; marker orange is the only orange used for text on paper or grey. Orange text on black may use signal orange (shelf labels). Orange text on the moss noren uses noren orange.
 
-**The Green Stays At The Door Rule.** Moss green is the entrance and the plants: noren, lanterns, foliage. Cabinet structure (uprights, shelf signs, counter) stays black; a green shelf sign would drop its orange label to 3.4:1.
+**The Green Stays At The Door Rule.** Moss green is the entrance and the plants: noren, lanterns, foliage. Cabinet structure (uprights, shelf signs, counter) stays black; a green shelf sign would drop its orange label to 3.4:1. One exception at the counter: the WhatsApp button is a lantern-teal daruma (moss shading, wheat stripes, the WhatsApp mark in paper on its belly) with a paper speech bubble reading ¡Contáctame!; it rocks once on hover like a self-righting daruma.
 
 ## Typography
 

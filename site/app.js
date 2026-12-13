@@ -44,10 +44,6 @@
         ". ¿Sigue disponible?"
       : `Hola, vi ${cfg.name || "Da Flea Store"} y tengo una pregunta.`;
 
-  const prettyPhone = (n) => {
-    const d = String(n || "").replace(/^52/, "");
-    return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : d;
-  };
 
   /* ───── Shelves ───── */
 
@@ -466,7 +462,6 @@
 
   const fwa = document.getElementById("footer-wa");
   fwa.href = waLink(waMessage(null));
-  document.getElementById("footer-wa-number").textContent = prettyPhone(cfg.whatsapp);
   const upd = document.getElementById("updated");
   if (shop.updated) {
     upd.dateTime = shop.updated;
