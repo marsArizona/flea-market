@@ -667,7 +667,7 @@ window.SHOP = {
    "name": "Nike - Jordan Jordan Stadium 90",
    "price": 700,
    "condition": "Nuevo, caja con detalles.",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Talla",
