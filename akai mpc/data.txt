@@ -1,4 +1,4 @@
 nombre: Akai MPC One
 precio: 4000
-estado: 
-vendido: no
+estado: Con destalles de uso, funcionando perfecto.
+vendido: si

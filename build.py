@@ -8,7 +8,7 @@ Uso:  python3 build.py
 
 Edita data.txt (precio, estado, vendido) en cada carpeta y vuelve a correrlo.
 """
-import html, json, os, re, shutil, subprocess, tempfile, unicodedata
+import html, json, os, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.parse
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -271,5 +271,46 @@ def embed_provenance(img_root, origin):
                            capture_output=True)
 
 
+POST_ORIGIN = ("Origin: social post rendered by build.py from tools/post-card.html (site CSS + the owner's own "
+               "product photo), screenshotted at 1080x1350 and converted to JPEG. Not AI-generated.")
+
+
+def write_posts():
+    """redes/<nn>-<slug>/<n>.jpg: un carrusel 1080x1350 (4:5) por producto disponible, en el orden de las repisas.
+    01.jpg es el post principal; cada foto extra sale con un bloque de la ficha. Lee site/data.js: corre después de main()."""
+    if not os.path.exists(IMPECCABLE):
+        print("  ! sin herramienta de capturas: no se pueden generar los posts")
+        return 0
+    with open(os.path.join(SITE, "data.js"), encoding="utf-8") as f:
+        shop = json.loads(f.read().split("=", 1)[1].strip().rstrip(";"))
+    order = {s["id"]: i for i, s in enumerate(shop["shelves"])}
+    items = sorted((p for p in shop["products"] if not p["sold"]), key=lambda p: order.get(p["shelf"], 99))
+    out = os.path.join(ROOT, "redes")
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    tpl = "file://" + os.path.join(ROOT, "tools", "post-card.html")
+    url = urllib.parse.quote(SITE_URL, safe="")
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, p in enumerate(items, 1):
+            folder = os.path.join(out, f"{i:02d}-{p['slug']}")
+            os.makedirs(folder)
+            for n in range(1, len(p["photos"]) + 1):
+                d = os.path.join(tmp, f"{p['slug']}-{n}")
+                subprocess.run([IMPECCABLE, "shot", f"{tpl}?slug={p['slug']}&slide={n}&url={url}",
+                                "--viewport", "1080x1350", "--out", d], capture_output=True)
+                png = os.path.join(d, "1080x1350.png")
+                if os.path.exists(png):
+                    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "88", png,
+                                    "--out", os.path.join(folder, f"{n:02d}.jpg")], capture_output=True)
+            print(f"  ✓ {p['slug']}: {len(os.listdir(folder))} imágenes")
+    embed_provenance(out, POST_ORIGIN)
+    n = len(os.listdir(out))
+    imgs = sum(len(fs) for _, _, fs in os.walk(out))
+    print(f"Listo: {n} posts para redes ({imgs} imágenes) → redes/")
+    return n
+
+
 if __name__ == "__main__":
     main()
+    if "--redes" in sys.argv:
+        write_posts()

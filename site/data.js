@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "shelves": [
   {
    "id": "tocar",
@@ -186,8 +186,8 @@ window.SHOP = {
    "model": "MPC One",
    "name": "Akai MPC One",
    "price": 4000,
-   "condition": "Con destalles de uso, funcionando perfecto. Incluye 32 GB SD",
-   "sold": false,
+   "condition": "Con destalles de uso, funcionando perfecto.",
+   "sold": true,
    "specs": [
     [
      "Tipo",
@@ -811,7 +811,7 @@ window.SHOP = {
    "name": "Puma Suede Black Rid n Dip",
    "price": 500,
    "condition": "Nuevo, caja aplastada.",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Talla",

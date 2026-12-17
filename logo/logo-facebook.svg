@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Da Flea Store">
+  <rect width="1024" height="1024" fill="#cdcac2"/>
+  <g transform="translate(512 512) scale(7.5) translate(-60 -57.5)">
+    <!-- cuerpo -->
+    <path d="M60 3C29 3 7 27 7 61c0 20 8 36 21 46 4 3 9 5 14 5h36c5 0 10-2 14-5 13-10 21-26 21-46C113 27 91 3 60 3Z" fill="#ff5a1f"/>
+    <path d="M101 25c8 9 12 22 12 36 0 20-8 36-21 46-4 3-9 5-14 5H42c-5 0-10-2-14-5 37 4 73-18 73-82Z" fill="#c43d0b" opacity=".42"/>
+    <!-- rayas -->
+    <g fill="none" stroke="#f1d49a" stroke-width="4" stroke-linecap="round">
+      <path d="M17 73c0 8 2 15 6 21M27 76c0 7 2 13 5 18M103 73c0 8-2 15-6 21M93 76c0 7-2 13-5 18"/>
+    </g>
+    <!-- cara -->
+    <path d="M27 24c8-8 20-11 33-11s25 3 33 11c6 8 7 21 2 30-5 9-18 12-35 12s-30-3-35-12c-5-9-4-22 2-30Z" fill="#f6f5f2"/>
+    <g fill="none" stroke="#151514" stroke-linecap="round">
+      <path d="M30 27c6-6 15-7 22-2M90 27c-6-6-15-7-22-2" stroke-width="5.4"/>
+      <path d="M36 59c9-6 17-5 24 0 7-5 15-6 24 0" stroke-width="4.6"/>
+    </g>
+    <circle cx="43" cy="40" r="8.6" fill="#fff" stroke="#151514" stroke-width="2.8"/>
+    <circle cx="43" cy="40" r="4.8" fill="#151514"/>
+    <circle cx="77" cy="40" r="8.6" fill="#fff" stroke="#151514" stroke-width="2.8"/>
+    <!-- 市 en trazos: no depende de ninguna fuente -->
+    <g transform="translate(41.5 70)" fill="none" stroke="#151514" stroke-width="4.6" stroke-linejoin="miter">
+      <path d="M18.5 0v37M1 8.5h35M7.5 31V17h22v11.5h-5"/>
+    </g>
+  </g>
+</svg>

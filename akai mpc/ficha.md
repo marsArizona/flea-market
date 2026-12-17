@@ -9,5 +9,3 @@
 | Conexiones | Entrada/salida estéreo, MIDI In/Out, 8 CV/Gate, USB |
 
 El corazón del beatmaking sin computadora: samplea, secuencia y mezcla en una sola caja. Pads legendarios MPC listos para tu próximo beat.
-
-Estado: Con destalles de uso, funcionando perfecto. Incluye 32 GB SD

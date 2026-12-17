@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- Plantilla de los posts para redes de cada producto (1080x1350, 4:5: el formato vertical que
+     Instagram y Facebook muestran más grande en el feed).
+     build.py --redes la captura con ?slug=<producto>&url=<sitio>&slide=<n> y guarda redes/<nn>-<slug>/<n>.jpg
+     slide 1: la foto principal con nombre, precio y estado.
+     slides 2…: las demás fotos, cada una con un bloque de la ficha (características, luego descripción). -->
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../site/styles.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); }
+  .post {
+    display: grid;
+    grid-template-rows: 158px 1fr 404px;
+    width: 1080px;
+    height: 1350px;
+  }
+
+  /* arriba: el noren de la entrada */
+  .noren-strip {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr 1.2fr;
+    gap: 8px;
+    padding: 0 48px;
+    border-top: 14px solid #8e8a82;
+    box-shadow: inset 0 3px 0 #a9a59d;
+  }
+  .noren-strip > span {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-bottom: 18px;
+    background: var(--moss);
+    color: var(--paper);
+    font-family: var(--display);
+    font-size: 40px;
+    line-height: 1;
+    text-transform: uppercase;
+    border-top: 14px solid var(--moss-deep);
+    box-shadow: 0 14px 22px -14px rgb(0 0 0 / 0.55);
+  }
+  .noren-strip .mon { width: 52px; font-size: 28px; font-family: "Hiragino Sans", var(--body); font-weight: 800; }
+  .noren-jp {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    writing-mode: vertical-rl;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--body);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    color: #ff9466;
+  }
+
+  /* centro: el artículo parado en su repisa */
+  .bay {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 30px;
+    margin: 26px 48px 0;
+    background: var(--back);
+    border: 16px solid var(--ink);
+    border-bottom: 0;
+    min-height: 0;
+  }
+  /* el letrero de la repisa: solo el kanji, en la esquina del marco */
+  .sign {
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--body);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1;
+  }
+  .stand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px 14px 0;
+    min-height: 0;
+  }
+  .photo {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    margin-bottom: -4px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 16px 26px -14px rgb(0 0 0 / 0.55);
+  }
+  .rail {
+    position: relative;
+    z-index: 1;
+    background: var(--orange);
+    border-top: 7px solid var(--ground-hi);
+    box-shadow: 0 12px 18px -8px rgb(0 0 0 / 0.45);
+  }
+
+  /* la tira de precio cuelga del borde de la repisa, clavada arriba */
+  .strip {
+    position: absolute;
+    right: 34px;
+    bottom: -128px;
+    z-index: 4;
+    padding: 30px 34px 18px;
+    background: var(--paper);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.15), 0 16px 24px -10px rgb(0 0 0 / 0.45);
+    rotate: -2.2deg;
+  }
+  .strip::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .price {
+    font-family: var(--marker);
+    font-size: 104px;
+    line-height: 1;
+    color: var(--orange-deep);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .price small { font-family: var(--body); font-weight: 700; font-size: 30px; margin-left: 10px; color: var(--ink-2); }
+  .price.ask { font-size: 76px; }
+
+  /* abajo: nombre, estado y cómo apartarlo */
+  .info {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 52px 64px 44px;
+    min-width: 0;
+  }
+  .text { min-width: 0; }
+  /* hueco invisible del tamaño de la tira de precio: el texto lo rodea y debajo usa todo el ancho */
+  .text.beside-strip::before { content: ""; float: right; width: 500px; height: 96px; }
+  .name {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 62px;
+    line-height: 1.06;
+    color: var(--ink);
+  }
+  .name.long { font-size: 52px; }
+  .cond {
+    margin: 16px 0 0;
+    font-size: 29px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cond b { color: var(--ink); }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    padding-top: 22px;
+    border-top: 3px solid var(--ink);
+    font-size: 27px;
+    font-weight: 700;
+  }
+  .url { color: var(--ink-2); font-size: 24px; }
+
+  /* ───── slides 2…: foto + un bloque de la ficha ───── */
+  .pc-sheet { display: none; }
+  .more .info, .more .strip { display: none; }
+  .more .pc-sheet {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 22px;
+    padding: 46px 64px 40px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .more.with-specs { grid-template-rows: 158px 1fr 630px; }
+  .more.with-blurb { grid-template-rows: 158px 1fr 500px; }
+  .more.with-both { grid-template-rows: 158px 1fr 740px; }
+  .more.photo-only { grid-template-rows: 158px 1fr 170px; }
+  .more.photo-only .pc-head, .more.photo-only .pc-body { display: none; }
+  .more.photo-only .pc-sheet { grid-template-rows: 1fr; align-content: end; }
+
+  .pc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .pc-title { margin: 0; font-family: var(--display); font-size: 46px; line-height: 1; }
+  .pc-count { font-size: 26px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+  .pc-body { display: grid; align-content: start; gap: 22px; min-height: 0; }
+
+  .pc-specs { width: 100%; border-collapse: collapse; border-top: 3px solid var(--ink); }
+  .pc-specs th, .pc-specs td { padding: 13px 0; border-bottom: 1px solid rgb(21 21 20 / 0.22); text-align: left; vertical-align: baseline; }
+  .pc-specs th {
+    width: 250px;
+    padding-right: 24px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .pc-specs td { font-size: 29px; line-height: 1.3; color: var(--ink); }
+  .pc-blurb { margin: 0; font-size: 36px; line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+  .with-both .pc-blurb { font-size: 30px; }
+  .pc-estado { margin: 0; padding-top: 18px; border-top: 3px solid var(--ink); font-size: 29px; line-height: 1.35; color: var(--ink-2); }
+  .pc-estado b { color: var(--ink); }
+
+  .pc-foot {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 3px solid var(--ink);
+  }
+  .pc-name { flex: 1; min-width: 0; font-family: var(--display); font-size: 30px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-price { font-family: var(--marker); font-size: 46px; line-height: 1; color: var(--orange-deep); white-space: nowrap; }
+  .pc-price small { font-family: var(--body); font-weight: 700; font-size: 20px; margin-left: 6px; color: var(--ink-2); }
+  .photo-only .pc-foot { border-top: 0; padding-top: 0; }
+  .pc-count:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="post" id="post">
+  <div class="noren-strip" aria-hidden="true">
+    <span>Da</span>
+    <span><span class="mon">市</span>Flea</span>
+    <span><span class="noren-jp" lang="ja">蚤の市</span>Store</span>
+  </div>
+
+  <div class="bay">
+    <div class="sign" id="kanji" lang="ja"></div>
+    <div class="stand"><img class="photo" id="photo" alt=""></div>
+    <div class="rail"></div>
+    <div class="strip" id="strip"><div class="price" id="price"></div></div>
+  </div>
+
+  <div class="info">
+    <div class="text beside-strip">
+      <h1 class="name" id="name"></h1>
+      <p class="cond" id="cond"></p>
+    </div>
+    <div class="foot">
+      <span class="url" id="url"></span>
+    </div>
+  </div>
+
+  <div class="pc-sheet">
+    <div class="pc-head"><h2 class="pc-title" id="pc-title"></h2><span class="pc-count" id="pc-count"></span></div>
+    <div class="pc-body" id="pc-body"></div>
+    <div class="pc-foot"><span class="pc-name" id="pc-name"></span><span class="pc-price" id="pc-price"></span><span class="pc-count" id="pc-count-foot"></span></div>
+  </div>
+</div>
+<script src="../site/data.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const shop = window.SHOP;
+  const p = shop.products.find((x) => x.slug === q.get("slug")) || shop.products[0];
+  const shelf = shop.shelves.find((s) => s.id === p.shelf) || { kanji: "", label: "" };
+  const money = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
+
+  document.getElementById("kanji").textContent = shelf.kanji;
+  document.getElementById("kanji").hidden = !shelf.kanji;
+  const slide = Math.min(Math.max(parseInt(q.get("slide") || "1", 10), 1), p.photos.length);
+  document.getElementById("photo").src = "../site/" + p.photos[slide - 1].src;
+
+  const name = document.getElementById("name");
+  name.textContent = `${p.brand} ${p.model}`;
+  if (name.textContent.length > 20) name.classList.add("long");
+
+  const price = document.getElementById("price");
+  if (p.price == null) { price.textContent = "Pregunta"; price.classList.add("ask"); }
+  else { price.textContent = "$" + money.format(p.price); price.insertAdjacentHTML("beforeend", "<small>MXN</small>"); }
+
+  const cond = document.getElementById("cond");
+  if (p.condition) {
+    const b = document.createElement("b");
+    b.textContent = "Estado: ";
+    cond.append(b, p.condition);
+  }
+
+  // slides 2…: a cada foto extra le toca un bloque de la ficha, en orden; si sobran fotos, van solas
+  if (slide > 1) {
+    const post = document.getElementById("post");
+    const extras = p.photos.length - 1;
+    const blocks = [];
+    if (p.specs && p.specs.length) blocks.push("specs");
+    if (p.blurb) blocks.push("blurb");
+    const plan = extras === 1 && blocks.length === 2 ? ["both"] : blocks;
+    const kind = plan[slide - 2] || "photo";
+    post.classList.add("more", kind === "photo" ? "photo-only" : "with-" + kind);
+
+    const body = document.getElementById("pc-body");
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const specsTable = () => {
+      const t = el("table", "pc-specs");
+      p.specs.forEach(([k, v]) => { const tr = el("tr"); tr.append(el("th", null, k), el("td", null, v)); t.append(tr); });
+      return t;
+    };
+    const detalles = () => {
+      const out = [el("p", "pc-blurb", p.blurb)];
+      if (p.condition) { const e = el("p", "pc-estado"); e.append(el("b", null, "Estado: "), p.condition); out.push(e); }
+      return out;
+    };
+    if (kind === "specs") { document.getElementById("pc-title").textContent = "Ficha"; body.append(specsTable()); }
+    if (kind === "blurb") { document.getElementById("pc-title").textContent = "Detalles"; body.append(...detalles()); }
+    if (kind === "both") { document.getElementById("pc-title").textContent = "Ficha"; body.append(el("p", "pc-blurb", p.blurb), specsTable()); }
+
+    const count = `${slide} / ${p.photos.length}`;
+    document.getElementById(kind === "photo" ? "pc-count-foot" : "pc-count").textContent = count;
+    document.getElementById("pc-name").textContent = `${p.brand} ${p.model}`;
+    const sp = document.getElementById("pc-price");
+    if (p.price == null) sp.textContent = "Pregunta";
+    else { sp.textContent = "$" + money.format(p.price); sp.insertAdjacentHTML("beforeend", "<small>MXN</small>"); }
+  }
+
+  // la dirección corta de la tienda, sin https ni la barra final
+  document.getElementById("url").textContent = (q.get("url") || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+</script>
+</body>
+</html>
