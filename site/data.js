@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "shelves": [
   {
    "id": "tocar",
@@ -135,7 +135,7 @@ window.SHOP = {
    "brand": "Boss",
    "model": "ME-80",
    "name": "Boss ME-80",
-   "price": 3800,
+   "price": 3000,
    "condition": "Abierto con detalles esteticos de uso (Rayon en parte de abajo)",
    "sold": false,
    "specs": [
@@ -840,7 +840,7 @@ window.SHOP = {
    "name": "Roland SP-404-MKII",
    "price": 7500,
    "condition": "Poco uso",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Tipo",
