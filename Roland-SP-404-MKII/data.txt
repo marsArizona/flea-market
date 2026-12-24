@@ -1,0 +1,4 @@
+nombre: Roland SP-404-MKII
+precio: 7500
+estado: Poco uso
+vendido: no

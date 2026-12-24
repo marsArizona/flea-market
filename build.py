@@ -49,6 +49,7 @@ CATALOG = {
     "Vansspitrowan":          ("vestir",   "Vans",           "Vans x Spitfire Rowan",           "IMG_0608", []),
     "Vanspitfireoldskool":    ("vestir",   "Vans",           "Vans x Spitfire Skate Old Skool", "IMG_0612", []),
     "Pumaridndip":            ("vestir",   "Puma",           "Suede Black Rid n Dip",           "IMG_0621", []),
+    "Roland-SP-404-MKII":     ("crear",    "Roland",         "SP-404-MKII",                     "IMG_0703", []),
 }
 
 YES = {"si", "sí", "yes", "true", "1", "vendido", "x"}

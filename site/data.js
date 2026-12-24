@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "shelves": [
   {
    "id": "tocar",
@@ -827,6 +827,50 @@ window.SHOP = {
     },
     {
      "src": "img/puma-suede-black-rid-n-dip/2.jpg",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "slug": "roland-sp-404-mkii",
+   "shelf": "crear",
+   "brand": "Roland",
+   "model": "SP-404-MKII",
+   "name": "Roland SP-404-MKII",
+   "price": 7500,
+   "condition": "Poco uso",
+   "sold": false,
+   "specs": [
+    [
+     "Tipo",
+     ""
+    ]
+   ],
+   "blurb": "",
+   "photos": [
+    {
+     "src": "img/roland-sp-404-mkii/1.jpg",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/roland-sp-404-mkii/2.jpg",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/roland-sp-404-mkii/3.jpg",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/roland-sp-404-mkii/4.jpg",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/roland-sp-404-mkii/5.jpg",
      "w": 1600,
      "h": 1200
     }
