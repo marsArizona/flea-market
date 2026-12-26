@@ -1,4 +1,4 @@
 nombre: Bocina Creative Labs iRoar Go
 precio: 1500
 estado: Abierto, usos contados
-vendido: no
+vendido: si

@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "shelves": [
   {
    "id": "tocar",
@@ -137,7 +137,7 @@ window.SHOP = {
    "name": "Boss ME-80",
    "price": 3000,
    "condition": "Abierto con detalles esteticos de uso (Rayon en parte de abajo)",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Tipo",
@@ -622,7 +622,7 @@ window.SHOP = {
    "name": "Bocina Creative Labs iRoar Go",
    "price": 1500,
    "condition": "Abierto, usos contados",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Tipo",
