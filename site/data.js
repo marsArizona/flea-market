@@ -37,7 +37,7 @@ window.SHOP = {
    "name": "Gretsch G2220 Electromatic Junior Jet Bass II",
    "price": 5000,
    "condition": "Con detalles de tiempo, se uso contadas ocaciones.",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Tipo",
