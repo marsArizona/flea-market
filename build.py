@@ -29,7 +29,7 @@ SHELVES = [
 
 # carpeta -> repisa, marca, modelo corto, foto principal (prefijo), fotos a excluir (prefijos)
 CATALOG = {
-    "gretsch bass":           ("tocar",    "Gretsch",        "Junior Jet Bass II",              "B3AE5A6C", ["AC5260D9"]),
+    "gretsch bass":           ("tocar",    "Gretsch",        "Junior Jet Bass II",              "B3AE5A6C", []),
     "orange bass":            ("tocar",    "Orange",         "Crush Bass 100",                  "F2266BED", []),
     "boss pedalera":          ("tocar",    "Boss",           "ME-80",                           "01824CB2-7711-4A11-8A58-5EBAF909C2A8_1_105_c", []),
     "akai mpc":               ("crear",    "Akai",           "MPC One",                         "8DEB2628", []),

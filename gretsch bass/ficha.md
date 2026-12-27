@@ -9,5 +9,3 @@
 | Controles | Volumen maestro, tono maestro, selector de 3 posiciones |
 
 Escala corta, cómodo y con el look clásico Gretsch Jet. Graves gordos y vintage, ideal para manos pequeñas o para empezar.
-
-Estado: Con detalles de tiempo, se uso contadas ocaciones.
