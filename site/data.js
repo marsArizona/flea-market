@@ -1,6 +1,6 @@
 // Generado por build.py — no editar a mano.
 window.SHOP = {
- "updated": "2026-12-26",
+ "updated": "2026-12-31",
  "shelves": [
   {
    "id": "tocar",
@@ -527,7 +527,7 @@ window.SHOP = {
    "name": "AirPods Max",
    "price": 3500,
    "condition": "Abiertos, usos contados",
-   "sold": false,
+   "sold": true,
    "specs": [
     [
      "Tipo",
